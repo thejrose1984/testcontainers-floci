@@ -118,6 +118,7 @@ public class FlociAzContainer extends AbstractFlociContainer<FlociAzContainer> {
     private final ServiceConfigRef<ManagedIdentityConfig> managedIdentityConfig = registerServiceConfig(ManagedIdentityConfig.builder().build());
     private final ServiceConfigRef<DeploymentsConfig> deploymentsConfig = registerServiceConfig(DeploymentsConfig.builder().build());
     private final ServiceConfigRef<ContainerAppsConfig> containerAppsConfig = registerServiceConfig(ContainerAppsConfig.builder().build());
+    private final ServiceConfigRef<AppServiceConfig> appServiceConfig = registerServiceConfig(AppServiceConfig.builder().build());
     private final ServiceConfigRef<PolicyConfig> policyConfig = registerServiceConfig(PolicyConfig.builder().build());
     private final ServiceConfigRef<AuthorizationConfig> authorizationConfig = registerServiceConfig(AuthorizationConfig.builder().build());
     private final ServiceConfigRef<ResourceGraphConfig> resourceGraphConfig = registerServiceConfig(ResourceGraphConfig.builder().build());
@@ -1104,6 +1105,29 @@ public class FlociAzContainer extends AbstractFlociContainer<FlociAzContainer> {
      */
     public FlociAzContainer withContainerAppsConfig(Consumer<ContainerAppsConfig.Builder> configurer) {
         return updateServiceConfig(containerAppsConfig, configurer);
+    }
+    /**
+     * Returns the Azure App Service configuration.
+     *
+     * @return the App Service configuration
+     */
+    public AppServiceConfig getAppServiceConfig() {
+        return appServiceConfig.get();
+    }
+
+    /**
+     * Configures Azure App Service site hosting. Running sites with {@code mocked(false)} requires the Docker socket.
+     *
+     * <pre>{@code
+     * new FlociAzContainer()
+     *     .withAppServiceConfig(c -> c.mocked(false));
+     * }</pre>
+     *
+     * @param configurer a consumer that receives a {@link AppServiceConfig.Builder} to modify
+     * @return this container instance
+     */
+    public FlociAzContainer withAppServiceConfig(Consumer<AppServiceConfig.Builder> configurer) {
+        return updateServiceConfig(appServiceConfig, configurer);
     }
     /**
      * Returns the Azure Policy configuration.

@@ -40,8 +40,8 @@ class FlociAzContainerDescriptorTest {
 
     @Test
     void shouldRequireDockerSocketForReferenceServicesByDefault() {
-        // Service Bus, ACI, VM and Container Apps are mocked by default; Cosmos DB runs no engine sidecar and
-        // Azure SQL has no data plane until the SQL Server EULA is accepted
+        // Service Bus, ACI, VM, Container Apps and App Service are mocked by default. Cosmos DB runs no engine
+        // sidecar and Azure SQL has no data plane until the SQL Server EULA is accepted.
         try (FlociAzContainer container = new FlociAzContainer()) {
             assertThat(container.getServiceConfigs())
                     .filteredOn(AbstractServiceConfig::requiresDockerSocket)
@@ -59,15 +59,16 @@ class FlociAzContainerDescriptorTest {
                 .withAciConfig(c -> c.mocked(false))
                 .withVmConfig(c -> c.mocked(false))
                 .withContainerAppsConfig(c -> c.mocked(false))
+                .withAppServiceConfig(c -> c.mocked(false))
                 .withCosmosConfig(c -> c.mongodb(m -> m.enabled(true)))
                 .withSqlConfig(c -> c.acceptEula("Y"))) {
             assertThat(container.getServiceConfigs())
                     .filteredOn(AbstractServiceConfig::requiresDockerSocket)
                     .map(config -> config.getClass().getSimpleName())
                     .containsExactlyInAnyOrder(
-                            "AciConfig", "AcrConfig", "AksConfig", "ContainerAppsConfig", "CosmosConfig", "EventHubConfig",
-                            "FunctionsConfig", "MariaDbConfig", "MySqlConfig", "PostgresConfig", "RedisConfig",
-                            "SearchConfig", "ServiceBusConfig", "SqlConfig", "VmConfig");
+                            "AciConfig", "AcrConfig", "AksConfig", "AppServiceConfig", "ContainerAppsConfig", "CosmosConfig",
+                            "EventHubConfig", "FunctionsConfig", "MariaDbConfig", "MySqlConfig", "PostgresConfig",
+                            "RedisConfig", "SearchConfig", "ServiceBusConfig", "SqlConfig", "VmConfig");
         }
     }
 

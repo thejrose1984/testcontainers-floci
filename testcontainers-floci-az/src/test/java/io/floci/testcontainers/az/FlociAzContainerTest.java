@@ -114,6 +114,7 @@ class FlociAzContainerTest {
                     container.getManagedIdentityConfig(),
                     container.getDeploymentsConfig(),
                     container.getContainerAppsConfig(),
+                    container.getAppServiceConfig(),
                     container.getPolicyConfig(),
                     container.getAuthorizationConfig(),
                     container.getResourceGraphConfig(),

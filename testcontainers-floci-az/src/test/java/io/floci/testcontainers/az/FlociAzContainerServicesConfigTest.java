@@ -260,6 +260,13 @@ class FlociAzContainerServicesConfigTest {
                 "FLOCI_AZ_SERVICES_CONTAINER_APPS_MOCKED", "false");
     }
     @Test
+    void shouldWireAppServiceConfigIntoContainer() {
+        assertConfigWired(
+                c -> c.withAppServiceConfig(cfg -> cfg.mocked(false)),
+                c -> c.getAppServiceConfig().isMocked(), false,
+                "FLOCI_AZ_SERVICES_APP_SERVICE_MOCKED", "false");
+    }
+    @Test
     void shouldWirePolicyConfigIntoContainer() {
         assertConfigWired(
                 c -> c.withPolicyConfig(cfg -> cfg.enforcement(false)),
